@@ -6,9 +6,14 @@ class IntakeAgent:
         clean=dict(request); clean["location"]=str(clean.get("location","")).strip().lower(); clean["category"]=str(clean.get("category","")).strip().lower()
         return {"request":clean,"missing_fields":missing}
 
+def _norm(text):
+    """Lower-case, drop punctuation and collapse spaces, so "Northbank, Sector A" equals "northbank sector a"."""
+    return " ".join("".join(c if c.isalnum() else " " for c in str(text or "").lower()).split())
+
 class DeduplicationAgent:
     def run(self, request, prior):
-        matches=[p["case_id"] for p in prior if str(p.get("location","")).strip().lower()==request["location"] and str(p.get("category","")).strip().lower()==request["category"]]
+        loc, cat = _norm(request.get("location")), _norm(request.get("category"))
+        matches=[p["case_id"] for p in prior if p.get("case_id")!=request.get("case_id") and _norm(p.get("location"))==loc and _norm(p.get("category"))==cat]
         return {"possible_duplicates":matches,"requires_human_confirmation":bool(matches)}
 
 class EvidenceAgent:

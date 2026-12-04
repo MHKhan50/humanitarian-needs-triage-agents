@@ -48,3 +48,7 @@ Can agent decomposition improve duplicate detection and missing-field identifica
 Expand synthetic scenarios with noisy descriptions, duplicate reports, conflicting requests, missing data, and stock shocks. Compare single-pass, rule-based, and multi-agent baselines. Evaluate duplicate precision/recall/F1, NDCG@K, unmet-need rate, stock violations, allocation disparity, abstention, latency, and cost. Obtain humanitarian logistics expert review before making empirical claims.
 
 Current six-case results are smoke-test diagnostics, not field validation.
+
+## Status
+
+Version 0.1.0, research prototype. 6 tests pass at the root and 4 in `case-studies/yemen/`. All requests and stock are synthetic, so no result here is a field-validated claim.
