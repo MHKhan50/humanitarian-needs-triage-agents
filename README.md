@@ -1,5 +1,7 @@
 # Humanitarian Needs Triage Agents
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134621.svg)](https://doi.org/10.5281/zenodo.25134621)
+
 Version `0.1.0`
 
 This repository has two parts:
