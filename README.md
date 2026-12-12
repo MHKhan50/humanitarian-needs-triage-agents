@@ -49,6 +49,45 @@ Expand synthetic scenarios with noisy descriptions, duplicate reports, conflicti
 
 Current six-case results are smoke-test diagnostics, not field validation.
 
+## Real-data study: do needs classifiers find rare, urgent requests, and do they work on direct messages?
+
+`needs_study/needs_study.py` uses the Figure Eight multilingual disaster response messages (Haiti 2010, Chile 2010,
+Pakistan 2010 floods and other events; via `community-datasets/disaster_response_messages`): 23,619 training and
+2,629 test messages in English, each labelled with 35 needs categories and its source (direct message, news or
+social media). One classifier per need (TF-IDF + logistic regression, class-balanced). The transfer test trains on
+news and social messages only and scores on the 1,069 direct messages, the requests people send for help.
+
+| Need | Share of test messages | Average precision | Recall | Direct messages: recall, trained on all | Trained on news + social only |
+|---|---|---|---|---|---|
+| water | 7.5% | 0.85 | 0.86 | 0.94 | 0.82 |
+| food | 12.4% | 0.85 | 0.80 | 0.93 | 0.76 |
+| shelter | 8.7% | 0.81 | 0.83 | 0.85 | 0.49 |
+| medical help | 8.4% | 0.44 | 0.53 | 0.42 | 0.20 |
+| medical products | 4.1% | 0.58 | 0.72 | 0.74 | 0.39 |
+| search and rescue | 1.0% | 0.39 | 0.70 | 0.62 | 0.12 |
+| missing people | 0.6% | 0.75 | 0.75 | 0.25 | 0.25 |
+| refugees | 2.8% | 0.47 | 0.55 | 0.12 | 0.12 |
+| death | 4.7% | 0.74 | 0.69 | 0.48 | 0.28 |
+| money | 2.6% | 0.48 | 0.57 | 0.55 | 0.40 |
+| offer | 4.5% | 0.05 | 0.00 | 0.00 | 0.00 |
+| request | 19.0% | 0.82 | 0.74 | 0.84 | 0.55 |
+
+![Needs](needs_study/results/needs.png)
+
+Findings:
+
+1. **Common basic needs are found well; rarer and vaguer ones are not.** Water, food and shelter reach average
+   precision 0.85, 0.85 and 0.81; medical help (8% of messages) only 0.44, refugees 0.47 and search
+   and rescue 0.39. "Offer" (people offering help) is never found (0.05, the same as chance).
+2. **Models trained on news and social media miss direct requests for help.** On direct messages, recall of
+   "request" falls from 0.84 to 0.55, shelter from 0.85 to 0.49 and medical help from 0.42 to 0.20; average precision
+   drops for 17 of the 19 needs with at least 20 direct-message cases.
+3. **A triage system needs training data that looks like the messages it will receive**, and its alerts for rare,
+   life-critical needs (medical help, search and rescue, missing people) should go to a person, not be trusted alone.
+
+Limits: one classical classifier; English translations of the original messages; some categories have very few
+test cases (missing people 16, security 15). Kaggle CPU notebook: `notebooks/disaster_needs_cpu.ipynb`.
+
 ## Status
 
-Version 0.1.0, research prototype. 6 tests pass at the root and 4 in `case-studies/yemen/`. All requests and stock are synthetic, so no result here is a field-validated claim.
+Version 0.1.0: research prototype plus a real-data study on disaster response messages. 7 tests pass at the root and 4 in `case-studies/yemen/`. In the prototype, all requests and stock are synthetic, so no prototype result is a field-validated claim.

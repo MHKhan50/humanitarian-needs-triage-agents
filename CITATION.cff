@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Humanitarian needs triage: rare needs and direct requests in disaster response messages"
+abstract: "On the Figure Eight disaster response messages, per-need classifiers find water, food and shelter well (average precision 0.81-0.85) but medical help (0.44), refugees (0.47) and search and rescue (0.39) poorly, and never find offers of help. Trained on news and social media only, they miss direct requests for help: recall of requests falls from 0.84 to 0.55 and of shelter from 0.85 to 0.49. Includes the ReliefMesh request-triage simulator."
+version: 0.1.0
+date-released: 2026-12-12
+type: software
+license: MIT
+repository-code: "https://github.com/MHKhan50/humanitarian-needs-triage-agents"
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+keywords:
+  - humanitarian
+  - disaster response
+  - text classification
+  - needs assessment
+  - domain shift

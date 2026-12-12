@@ -1,0 +1,790 @@
+{
+ "train": 23619,
+ "test": 2629,
+ "genres_test": {
+  "news": 1328,
+  "direct": 1069,
+  "social": 232
+ },
+ "categories": [
+  "request",
+  "offer",
+  "aid_related",
+  "medical_help",
+  "medical_products",
+  "search_and_rescue",
+  "security",
+  "military",
+  "child_alone",
+  "water",
+  "food",
+  "shelter",
+  "clothing",
+  "money",
+  "missing_people",
+  "refugees",
+  "death",
+  "other_aid",
+  "infrastructure_related",
+  "transport",
+  "buildings",
+  "electricity",
+  "tools",
+  "hospitals",
+  "shops",
+  "aid_centers",
+  "other_infrastructure",
+  "weather_related",
+  "floods",
+  "storm",
+  "fire",
+  "earthquake",
+  "cold",
+  "other_weather",
+  "direct_report"
+ ],
+ "all_genres": {
+  "request": {
+   "prevalence": 0.1898060098896919,
+   "positives": 499,
+   "recall": 0.7434869739478958,
+   "precision": 0.742,
+   "average_precision": 0.8205808410996219
+  },
+  "offer": {
+   "prevalence": 0.045264359071890456,
+   "positives": 119,
+   "recall": 0.0,
+   "precision": NaN,
+   "average_precision": 0.045264359071890456
+  },
+  "aid_related": {
+   "prevalence": 0.4355268162799544,
+   "positives": 1145,
+   "recall": 0.7668122270742358,
+   "precision": 0.759515570934256,
+   "average_precision": 0.8566276540044662
+  },
+  "medical_help": {
+   "prevalence": 0.08368200836820083,
+   "positives": 220,
+   "recall": 0.5318181818181819,
+   "precision": 0.4588235294117647,
+   "average_precision": 0.43621024560398847
+  },
+  "medical_products": {
+   "prevalence": 0.04069988588817041,
+   "positives": 107,
+   "recall": 0.719626168224299,
+   "precision": 0.44,
+   "average_precision": 0.5767268445181083
+  },
+  "search_and_rescue": {
+   "prevalence": 0.010270064663370103,
+   "positives": 27,
+   "recall": 0.7037037037037037,
+   "precision": 0.31666666666666665,
+   "average_precision": 0.3941839524079829
+  },
+  "security": {
+   "prevalence": 0.005705591479650057,
+   "positives": 15,
+   "recall": 0.3333333333333333,
+   "precision": 0.15151515151515152,
+   "average_precision": 0.15640801543406052
+  },
+  "military": {
+   "prevalence": 0.03765690376569038,
+   "positives": 99,
+   "recall": 0.6161616161616161,
+   "precision": 0.5922330097087378,
+   "average_precision": 0.6144326144440878
+  },
+  "child_alone": {
+   "prevalence": 0.0,
+   "positives": 0,
+   "recall": NaN,
+   "precision": NaN,
+   "average_precision": NaN
+  },
+  "water": {
+   "prevalence": 0.07455306200076074,
+   "positives": 196,
+   "recall": 0.8622448979591837,
+   "precision": 0.7444933920704846,
+   "average_precision": 0.8530799401684351
+  },
+  "food": {
+   "prevalence": 0.12400152149106124,
+   "positives": 326,
+   "recall": 0.803680981595092,
+   "precision": 0.8111455108359134,
+   "average_precision": 0.8475378072387291
+  },
+  "shelter": {
+   "prevalence": 0.08748573602130087,
+   "positives": 230,
+   "recall": 0.8304347826086956,
+   "precision": 0.6303630363036303,
+   "average_precision": 0.8111150425903654
+  },
+  "clothing": {
+   "prevalence": 0.01407379231647014,
+   "positives": 37,
+   "recall": 0.8108108108108109,
+   "precision": 0.7317073170731707,
+   "average_precision": 0.7959445866399594
+  },
+  "money": {
+   "prevalence": 0.026245720806390264,
+   "positives": 69,
+   "recall": 0.5652173913043478,
+   "precision": 0.527027027027027,
+   "average_precision": 0.47905668916755845
+  },
+  "missing_people": {
+   "prevalence": 0.006085964244960061,
+   "positives": 16,
+   "recall": 0.75,
+   "precision": 0.46153846153846156,
+   "average_precision": 0.7486340104351324
+  },
+  "refugees": {
+   "prevalence": 0.02814758463294028,
+   "positives": 74,
+   "recall": 0.5540540540540541,
+   "precision": 0.41,
+   "average_precision": 0.4682332990688384
+  },
+  "death": {
+   "prevalence": 0.04716622289844047,
+   "positives": 124,
+   "recall": 0.6935483870967742,
+   "precision": 0.6187050359712231,
+   "average_precision": 0.7375198868710031
+  },
+  "other_aid": {
+   "prevalence": 0.08368200836820083,
+   "positives": 220,
+   "recall": 0.6454545454545455,
+   "precision": 0.31767337807606266,
+   "average_precision": 0.41461068518532407
+  },
+  "infrastructure_related": {
+   "prevalence": 0.0300494484594903,
+   "positives": 79,
+   "recall": 0.5189873417721519,
+   "precision": 0.164,
+   "average_precision": 0.17763723424068006
+  },
+  "transport": {
+   "prevalence": 0.049448459490300495,
+   "positives": 130,
+   "recall": 0.4461538461538462,
+   "precision": 0.42028985507246375,
+   "average_precision": 0.38717618115072255
+  },
+  "buildings": {
+   "prevalence": 0.043742868010650436,
+   "positives": 115,
+   "recall": 0.7304347826086957,
+   "precision": 0.4883720930232558,
+   "average_precision": 0.621803311550301
+  },
+  "electricity": {
+   "prevalence": 0.01597565614302016,
+   "positives": 42,
+   "recall": 0.6666666666666666,
+   "precision": 0.5283018867924528,
+   "average_precision": 0.5993048530957831
+  },
+  "tools": {
+   "prevalence": 0.0015214910612400153,
+   "positives": 4,
+   "recall": 0.0,
+   "precision": 0.0,
+   "average_precision": 0.011988264938623384
+  },
+  "hospitals": {
+   "prevalence": 0.006846709775580068,
+   "positives": 18,
+   "recall": 0.5555555555555556,
+   "precision": 0.3448275862068966,
+   "average_precision": 0.33428843731218805
+  },
+  "shops": {
+   "prevalence": 0.0026626093571700264,
+   "positives": 7,
+   "recall": 0.14285714285714285,
+   "precision": 0.3333333333333333,
+   "average_precision": 0.08573865418739059
+  },
+  "aid_centers": {
+   "prevalence": 0.005705591479650057,
+   "positives": 15,
+   "recall": 0.26666666666666666,
+   "precision": 0.12903225806451613,
+   "average_precision": 0.207177303833259
+  },
+  "other_infrastructure": {
+   "prevalence": 0.01597565614302016,
+   "positives": 42,
+   "recall": 0.35714285714285715,
+   "precision": 0.0967741935483871,
+   "average_precision": 0.09507146971830724
+  },
+  "weather_related": {
+   "prevalence": 0.27805249144161276,
+   "positives": 731,
+   "recall": 0.826265389876881,
+   "precision": 0.7957839262187089,
+   "average_precision": 0.8848367016670707
+  },
+  "floods": {
+   "prevalence": 0.09357170026626094,
+   "positives": 246,
+   "recall": 0.6951219512195121,
+   "precision": 0.7402597402597403,
+   "average_precision": 0.744076933278197
+  },
+  "storm": {
+   "prevalence": 0.08900722708254089,
+   "positives": 234,
+   "recall": 0.8333333333333334,
+   "precision": 0.6747404844290658,
+   "average_precision": 0.7863957064362239
+  },
+  "fire": {
+   "prevalence": 0.0041841004184100415,
+   "positives": 11,
+   "recall": 0.45454545454545453,
+   "precision": 0.3333333333333333,
+   "average_precision": 0.460063650479472
+  },
+  "earthquake": {
+   "prevalence": 0.08634461772537086,
+   "positives": 227,
+   "recall": 0.9427312775330396,
+   "precision": 0.856,
+   "average_precision": 0.9204863789617826
+  },
+  "cold": {
+   "prevalence": 0.017116774438950173,
+   "positives": 45,
+   "recall": 0.8666666666666667,
+   "precision": 0.65,
+   "average_precision": 0.718452296073581
+  },
+  "other_weather": {
+   "prevalence": 0.040319513122860404,
+   "positives": 106,
+   "recall": 0.49056603773584906,
+   "precision": 0.3058823529411765,
+   "average_precision": 0.3299580833367147
+  },
+  "direct_report": {
+   "prevalence": 0.23392925066565234,
+   "positives": 615,
+   "recall": 0.6520325203252032,
+   "precision": 0.7212230215827338,
+   "average_precision": 0.764535341771835
+  }
+ },
+ "transfer": {
+  "test_direct": 1069,
+  "trained_all": {
+   "request": {
+    "prevalence": 0.39476145930776424,
+    "positives": 422,
+    "recall": 0.8364928909952607,
+    "precision": 0.7640692640692641,
+    "average_precision": 0.8915999509638441
+   },
+   "offer": {
+    "prevalence": 0.04396632366697849,
+    "positives": 47,
+    "recall": 0.0,
+    "precision": NaN,
+    "average_precision": 0.04396632366697849
+   },
+   "aid_related": {
+    "prevalence": 0.4452759588400374,
+    "positives": 476,
+    "recall": 0.8004201680672269,
+    "precision": 0.8429203539823009,
+    "average_precision": 0.9164721790664786
+   },
+   "medical_help": {
+    "prevalence": 0.06454630495790459,
+    "positives": 69,
+    "recall": 0.42028985507246375,
+    "precision": 0.46774193548387094,
+    "average_precision": 0.37040590479948887
+   },
+   "medical_products": {
+    "prevalence": 0.04303086997193639,
+    "positives": 46,
+    "recall": 0.7391304347826086,
+    "precision": 0.5666666666666667,
+    "average_precision": 0.6686256911488729
+   },
+   "search_and_rescue": {
+    "prevalence": 0.007483629560336763,
+    "positives": 8,
+    "recall": 0.625,
+    "precision": 0.23809523809523808,
+    "average_precision": 0.365314817640937
+   },
+   "security": {
+    "prevalence": 0.006548175865294668,
+    "positives": 7,
+    "recall": 0.2857142857142857,
+    "precision": 0.4,
+    "average_precision": 0.3132765899963183
+   },
+   "military": {
+    "prevalence": 0.004677268475210477,
+    "positives": 5,
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.1760424487792909
+   },
+   "child_alone": {
+    "prevalence": 0.0,
+    "positives": 0,
+    "recall": NaN,
+    "precision": NaN,
+    "average_precision": NaN
+   },
+   "water": {
+    "prevalence": 0.09167446211412535,
+    "positives": 98,
+    "recall": 0.9387755102040817,
+    "precision": 0.8363636363636363,
+    "average_precision": 0.9356766687817734
+   },
+   "food": {
+    "prevalence": 0.18896164639850327,
+    "positives": 202,
+    "recall": 0.9257425742574258,
+    "precision": 0.8697674418604651,
+    "average_precision": 0.9354085295988178
+   },
+   "shelter": {
+    "prevalence": 0.11506080449017773,
+    "positives": 123,
+    "recall": 0.8536585365853658,
+    "precision": 0.6730769230769231,
+    "average_precision": 0.8472359977278529
+   },
+   "clothing": {
+    "prevalence": 0.026192703461178673,
+    "positives": 28,
+    "recall": 0.8214285714285714,
+    "precision": 0.7419354838709677,
+    "average_precision": 0.8001286766036102
+   },
+   "money": {
+    "prevalence": 0.018709073900841908,
+    "positives": 20,
+    "recall": 0.55,
+    "precision": 0.5789473684210527,
+    "average_precision": 0.41014497240213854
+   },
+   "missing_people": {
+    "prevalence": 0.0037418147801683817,
+    "positives": 4,
+    "recall": 0.25,
+    "precision": 0.14285714285714285,
+    "average_precision": 0.18360531309297912
+   },
+   "refugees": {
+    "prevalence": 0.015902712815715623,
+    "positives": 17,
+    "recall": 0.11764705882352941,
+    "precision": 0.15384615384615385,
+    "average_precision": 0.12162571806897539
+   },
+   "death": {
+    "prevalence": 0.023386342376052385,
+    "positives": 25,
+    "recall": 0.48,
+    "precision": 0.41379310344827586,
+    "average_precision": 0.5303109013336434
+   },
+   "other_aid": {
+    "prevalence": 0.12815715622076707,
+    "positives": 137,
+    "recall": 0.6861313868613139,
+    "precision": 0.4051724137931034,
+    "average_precision": 0.5453913849933388
+   },
+   "infrastructure_related": {
+    "prevalence": 0.01403180542563143,
+    "positives": 15,
+    "recall": 0.3333333333333333,
+    "precision": 0.15625,
+    "average_precision": 0.18336453219711735
+   },
+   "transport": {
+    "prevalence": 0.02806361085126286,
+    "positives": 30,
+    "recall": 0.1,
+    "precision": 0.3,
+    "average_precision": 0.12329929986570398
+   },
+   "buildings": {
+    "prevalence": 0.03367633302151544,
+    "positives": 36,
+    "recall": 0.7777777777777778,
+    "precision": 0.5714285714285714,
+    "average_precision": 0.6907176074999104
+   },
+   "electricity": {
+    "prevalence": 0.005612722170252572,
+    "positives": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.5555555555555556,
+    "average_precision": 0.6763888888888888
+   },
+   "tools": {
+    "prevalence": 0.0009354536950420954,
+    "positives": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.004629629629629629
+   },
+   "hospitals": {
+    "prevalence": 0.006548175865294668,
+    "positives": 7,
+    "recall": 0.42857142857142855,
+    "precision": 0.6,
+    "average_precision": 0.587797619047619
+   },
+   "shops": {
+    "prevalence": 0.002806361085126286,
+    "positives": 3,
+    "recall": 0.3333333333333333,
+    "precision": 0.5,
+    "average_precision": 0.17391304347826086
+   },
+   "aid_centers": {
+    "prevalence": 0.002806361085126286,
+    "positives": 3,
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.03253623188405797
+   },
+   "other_infrastructure": {
+    "prevalence": 0.002806361085126286,
+    "positives": 3,
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.006047807640347146
+   },
+   "weather_related": {
+    "prevalence": 0.12815715622076707,
+    "positives": 137,
+    "recall": 0.708029197080292,
+    "precision": 0.7637795275590551,
+    "average_precision": 0.7751606762776001
+   },
+   "floods": {
+    "prevalence": 0.028999064546304958,
+    "positives": 31,
+    "recall": 0.25806451612903225,
+    "precision": 0.6153846153846154,
+    "average_precision": 0.25177318997066844
+   },
+   "storm": {
+    "prevalence": 0.025257249766136577,
+    "positives": 27,
+    "recall": 0.8518518518518519,
+    "precision": 0.8518518518518519,
+    "average_precision": 0.832589674187225
+   },
+   "fire": {
+    "prevalence": 0.0009354536950420954,
+    "positives": 1,
+    "recall": 0.0,
+    "precision": NaN,
+    "average_precision": 0.021739130434782608
+   },
+   "earthquake": {
+    "prevalence": 0.06828811973807297,
+    "positives": 73,
+    "recall": 0.9178082191780822,
+    "precision": 0.8701298701298701,
+    "average_precision": 0.9191053371994046
+   },
+   "cold": {
+    "prevalence": 0.0018709073900841909,
+    "positives": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "average_precision": 1.0
+   },
+   "other_weather": {
+    "prevalence": 0.01028999064546305,
+    "positives": 11,
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.06545905584643397
+   },
+   "direct_report": {
+    "prevalence": 0.4153414405986904,
+    "positives": 444,
+    "recall": 0.7815315315315315,
+    "precision": 0.7609649122807017,
+    "average_precision": 0.8714009828169536
+   }
+  },
+  "trained_news_social": {
+   "request": {
+    "prevalence": 0.39476145930776424,
+    "positives": 422,
+    "recall": 0.5521327014218009,
+    "precision": 0.7664473684210527,
+    "average_precision": 0.7764238636558601
+   },
+   "offer": {
+    "prevalence": 0.04396632366697849,
+    "positives": 47,
+    "recall": 0.0,
+    "precision": NaN,
+    "average_precision": 0.04396632366697849
+   },
+   "aid_related": {
+    "prevalence": 0.4452759588400374,
+    "positives": 476,
+    "recall": 0.7394957983193278,
+    "precision": 0.7839643652561247,
+    "average_precision": 0.8580246330076368
+   },
+   "medical_help": {
+    "prevalence": 0.06454630495790459,
+    "positives": 69,
+    "recall": 0.2028985507246377,
+    "precision": 0.5185185185185185,
+    "average_precision": 0.32805832985550665
+   },
+   "medical_products": {
+    "prevalence": 0.04303086997193639,
+    "positives": 46,
+    "recall": 0.391304347826087,
+    "precision": 0.6666666666666666,
+    "average_precision": 0.5295307438337603
+   },
+   "search_and_rescue": {
+    "prevalence": 0.007483629560336763,
+    "positives": 8,
+    "recall": 0.125,
+    "precision": 0.16666666666666666,
+    "average_precision": 0.19583658013603772
+   },
+   "security": {
+    "prevalence": 0.006548175865294668,
+    "positives": 7,
+    "recall": 0.14285714285714285,
+    "precision": 0.25,
+    "average_precision": 0.36856311399573216
+   },
+   "military": {
+    "prevalence": 0.004677268475210477,
+    "positives": 5,
+    "recall": 0.0,
+    "precision": NaN,
+    "average_precision": 0.29744975182008354
+   },
+   "child_alone": {
+    "prevalence": 0.0,
+    "positives": 0,
+    "recall": NaN,
+    "precision": NaN,
+    "average_precision": NaN
+   },
+   "water": {
+    "prevalence": 0.09167446211412535,
+    "positives": 98,
+    "recall": 0.8163265306122449,
+    "precision": 0.851063829787234,
+    "average_precision": 0.873937063386
+   },
+   "food": {
+    "prevalence": 0.18896164639850327,
+    "positives": 202,
+    "recall": 0.7574257425742574,
+    "precision": 0.9161676646706587,
+    "average_precision": 0.8757762411148172
+   },
+   "shelter": {
+    "prevalence": 0.11506080449017773,
+    "positives": 123,
+    "recall": 0.4878048780487805,
+    "precision": 0.7894736842105263,
+    "average_precision": 0.7056200734724042
+   },
+   "clothing": {
+    "prevalence": 0.026192703461178673,
+    "positives": 28,
+    "recall": 0.4642857142857143,
+    "precision": 0.7222222222222222,
+    "average_precision": 0.6061362340811319
+   },
+   "money": {
+    "prevalence": 0.018709073900841908,
+    "positives": 20,
+    "recall": 0.4,
+    "precision": 0.26666666666666666,
+    "average_precision": 0.28585323382534666
+   },
+   "missing_people": {
+    "prevalence": 0.0037418147801683817,
+    "positives": 4,
+    "recall": 0.25,
+    "precision": 0.25,
+    "average_precision": 0.26197897830018085
+   },
+   "refugees": {
+    "prevalence": 0.015902712815715623,
+    "positives": 17,
+    "recall": 0.11764705882352941,
+    "precision": 0.3333333333333333,
+    "average_precision": 0.18335390612370747
+   },
+   "death": {
+    "prevalence": 0.023386342376052385,
+    "positives": 25,
+    "recall": 0.28,
+    "precision": 0.7,
+    "average_precision": 0.4705115481997985
+   },
+   "other_aid": {
+    "prevalence": 0.12815715622076707,
+    "positives": 137,
+    "recall": 0.5255474452554745,
+    "precision": 0.32,
+    "average_precision": 0.31260988601296025
+   },
+   "infrastructure_related": {
+    "prevalence": 0.01403180542563143,
+    "positives": 15,
+    "recall": 0.13333333333333333,
+    "precision": 0.09523809523809523,
+    "average_precision": 0.1481497362662237
+   },
+   "transport": {
+    "prevalence": 0.02806361085126286,
+    "positives": 30,
+    "recall": 0.06666666666666667,
+    "precision": 0.2857142857142857,
+    "average_precision": 0.11129174444322375
+   },
+   "buildings": {
+    "prevalence": 0.03367633302151544,
+    "positives": 36,
+    "recall": 0.3055555555555556,
+    "precision": 0.55,
+    "average_precision": 0.5407812602119728
+   },
+   "electricity": {
+    "prevalence": 0.005612722170252572,
+    "positives": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.5555555555555556,
+    "average_precision": 0.7377344877344877
+   },
+   "tools": {
+    "prevalence": 0.0009354536950420954,
+    "positives": 1,
+    "recall": 0.0,
+    "precision": NaN,
+    "average_precision": 0.014492753623188406
+   },
+   "hospitals": {
+    "prevalence": 0.006548175865294668,
+    "positives": 7,
+    "recall": 0.5714285714285714,
+    "precision": 0.5,
+    "average_precision": 0.4026985135114699
+   },
+   "shops": {
+    "prevalence": 0.002806361085126286,
+    "positives": 3,
+    "recall": 0.0,
+    "precision": NaN,
+    "average_precision": 0.030937368642286675
+   },
+   "aid_centers": {
+    "prevalence": 0.002806361085126286,
+    "positives": 3,
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.03324915824915825
+   },
+   "other_infrastructure": {
+    "prevalence": 0.002806361085126286,
+    "positives": 3,
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.0044241289661155776
+   },
+   "weather_related": {
+    "prevalence": 0.12815715622076707,
+    "positives": 137,
+    "recall": 0.7007299270072993,
+    "precision": 0.6274509803921569,
+    "average_precision": 0.7327395663394126
+   },
+   "floods": {
+    "prevalence": 0.028999064546304958,
+    "positives": 31,
+    "recall": 0.25806451612903225,
+    "precision": 0.8,
+    "average_precision": 0.28741276822932504
+   },
+   "storm": {
+    "prevalence": 0.025257249766136577,
+    "positives": 27,
+    "recall": 0.7407407407407407,
+    "precision": 0.625,
+    "average_precision": 0.6201622481640582
+   },
+   "fire": {
+    "prevalence": 0.0009354536950420954,
+    "positives": 1,
+    "recall": 0.0,
+    "precision": NaN,
+    "average_precision": 0.011627906976744186
+   },
+   "earthquake": {
+    "prevalence": 0.06828811973807297,
+    "positives": 73,
+    "recall": 0.8356164383561644,
+    "precision": 0.8714285714285714,
+    "average_precision": 0.9136688894724736
+   },
+   "cold": {
+    "prevalence": 0.0018709073900841909,
+    "positives": 2,
+    "recall": 0.5,
+    "precision": 0.25,
+    "average_precision": 0.6
+   },
+   "other_weather": {
+    "prevalence": 0.01028999064546305,
+    "positives": 11,
+    "recall": 0.2727272727272727,
+    "precision": 0.16666666666666666,
+    "average_precision": 0.13740941793458444
+   },
+   "direct_report": {
+    "prevalence": 0.4153414405986904,
+    "positives": 444,
+    "recall": 0.6238738738738738,
+    "precision": 0.6994949494949495,
+    "average_precision": 0.7459311480071547
+   }
+  }
+ }
+}
