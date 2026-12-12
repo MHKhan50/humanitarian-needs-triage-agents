@@ -16,3 +16,4 @@ reliefmesh = "reliefmesh_agentbench.cli:main"
 where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
