@@ -1,5 +1,7 @@
 # Humanitarian Needs Triage Agents
 
+[![CI](https://github.com/MHKhan50/humanitarian-needs-triage-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/humanitarian-needs-triage-agents/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134621.svg)](https://doi.org/10.5281/zenodo.25134621)
 
 Version `0.1.0`
@@ -93,6 +95,18 @@ test cases (missing people 16, security 15). Kaggle CPU notebook: `notebooks/dis
 ## Status
 
 Version 0.1.0: research prototype plus a real-data study on disaster response messages. 7 tests pass at the root and 4 in `case-studies/yemen/`. In the prototype, all requests and stock are synthetic, so no prototype result is a field-validated claim.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # reliefmesh --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

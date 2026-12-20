@@ -15,8 +15,18 @@ def _fake(n, seed):
         w, f = rng.random() < 0.2, rng.random() < 0.05
         g = rng.choice(["direct", "news", "social"])
         msg = ("we need water " if w else "") + ("no food here " if f else "") + f"message {i} {g}"
-        rows.append({"id": i, "message": msg, "original": "", "genre": g, "related": 1, "PII": 0,
-                     "water": int(w), "food": int(f)})
+        rows.append(
+            {
+                "id": i,
+                "message": msg,
+                "original": "",
+                "genre": g,
+                "related": 1,
+                "PII": 0,
+                "water": int(w),
+                "food": int(f),
+            }
+        )
     return pd.DataFrame(rows)
 
 
