@@ -93,3 +93,9 @@ test cases (missing people 16, security 15). Kaggle CPU notebook: `notebooks/dis
 ## Status
 
 Version 0.1.0: research prototype plus a real-data study on disaster response messages. 7 tests pass at the root and 4 in `case-studies/yemen/`. In the prototype, all requests and stock are synthetic, so no prototype result is a field-validated claim.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
