@@ -92,6 +92,25 @@ Findings:
 Limits: one classical classifier; English translations of the original messages; some categories have very few
 test cases (missing people 16, security 15). Kaggle CPU notebook: `notebooks/disaster_needs_cpu.ipynb`.
 
+## Use it: relief inbox triage (English, Roman Urdu, Urdu)
+
+```bash
+python -m reliefmesh_agentbench.inbox examples/messages.csv --out queue.csv
+```
+
+For a relief desk that receives SMS or WhatsApp messages (`id,phone,time,text`). Built on the study's findings:
+classifiers trained on English or on other sources miss direct requests and rare life-critical needs, so the
+inbox uses transparent word lists in English, Roman Urdu and Urdu (for example *phanse, bachao, chhat pe* for
+rescue; *zakhmi, haamla, saanp* for medical; *laapata* for missing people) and shows the words that matched.
+Every message with a life-critical need (rescue, medical, missing person) is routed **person now**; basic needs
+(water, food, shelter) are queued, higher when children or elderly people are mentioned; nothing is dropped, and
+several messages from one number are grouped into one case. On the sample file, the trapped family, the woman in
+labour and the missing child come first.
+
+Limits: word lists, not a trained model, so spelling variants outside the list are missed (unrecognised
+messages are kept for a person to read); the lists are a starting point to extend with a local team's real
+messages.
+
 ## Status
 
 Version 0.1.0: research prototype plus a real-data study on disaster response messages. 7 tests pass at the root and 4 in `case-studies/yemen/`. In the prototype, all requests and stock are synthetic, so no prototype result is a field-validated claim.
