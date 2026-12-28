@@ -19,7 +19,9 @@ def test_basic_needs_queue_with_children_first():
 
 
 def test_no_need_is_read_not_dropped():
-    assert classify("Thank you for the ration yesterday")["route"] in ("queue", "read (no need recognised)")
+    assert classify("Thank you for the ration yesterday")["route"] == "read (thanks, no request)"
+    assert classify("shukriya, lekin aata khatam ho gaya, aur chahiye")["route"] == "queue"
+    assert classify("thank you, please help we are trapped")["route"] == "person now"
     assert classify("ok")["route"] == "read (no need recognised)"
 
 

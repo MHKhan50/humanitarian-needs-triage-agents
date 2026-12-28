@@ -163,6 +163,12 @@ def _rx(words):
 RX = {k: (crit, _rx(ws)) for k, (crit, ws) in LEXICON.items()}
 
 
+THANKS = re.compile(r"\b(thank|thanks|shukriya|shukria|jazakallah|meherbani)\b|شکریہ", re.I)
+ASK = re.compile(
+    r"\b(need|needs|please|help|chahiye|chahye|bhejo|bhejen|nahi hai|nahi mila|madad|send)\b|چاہیے|مدد", re.I
+)
+
+
 def classify(text: str) -> Dict:
     needs, words = [], {}
     for need, (crit, rx) in RX.items():
@@ -171,6 +177,8 @@ def classify(text: str) -> Dict:
             needs.append(need)
             words[need] = hits
     critical = [n for n in needs if RX[n][0]]
+    if not critical and THANKS.search(text or "") and not ASK.search(text or ""):
+        return {"needs": needs, "critical": [], "words": words, "score": 0, "route": "read (thanks, no request)"}
     # basic needs with small children or elderly people are more urgent; never life-critical on their own
     score = (
         100
@@ -207,7 +215,7 @@ def triage(rows: List[Dict]) -> List[Dict]:
                 "text": " | ".join(m.get("text", "") for m in msgs)[:500],
             }
         )
-    order = {"person now": 0, "queue": 1, "read (no need recognised)": 2}
+    order = {"person now": 0, "queue": 1, "read (no need recognised)": 2, "read (thanks, no request)": 3}
     return sorted(out, key=lambda r: (order[r["route"]], -r["score"], -r["messages"]))
 
 
