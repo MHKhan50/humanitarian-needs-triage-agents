@@ -17,6 +17,26 @@ Both parts are non-military coordination support and flag every recommendation f
 
 **Main finding (real data):** Common basic needs are found well; rarer and vaguer ones are not.
 
+## After the inbox: quantities, stock, teams and reports
+
+`reliefmesh_agentbench.ops` turns the triaged inbox into proposals for a person to approve; the simulator and the
+case study are unchanged.
+
+```bash
+python -m reliefmesh_agentbench.ops_cli messages.csv --stock stock.csv --teams "Team A,Team B" --deliveries log.csv --retain-days 90 --lang ur
+```
+
+| Part | What it does |
+|---|---|
+| Quantities | household size from the message, and a week's water, food energy and covered space at the Sphere minimums (15 L, 2,100 kcal per person per day; 3.5 m² per person) |
+| Missing details | the questions to ask (household size, place, main need) in English, Roman Urdu or Urdu |
+| Stock | life-critical first, one matching item per request while stock lasts, shortages listed; rescue, medical and missing-person cases always go to a person |
+| Teams | areas shared across teams, busiest first, with over-capacity flagged |
+| Tracking | deliveries from a log, done and pending, life-critical cases still open, delay to first contact by language or area |
+| Replies | acknowledgement drafts that give the 1122 emergency number |
+| Care with data | phone numbers masked to the last three digits, CNICs masked, records older than a set number of days dropped |
+| Outputs | donor report in English or Urdu (from messages received, not an area assessment), a needs chart, and an HXL file |
+
 ## Easy start (no terminal needed)
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
