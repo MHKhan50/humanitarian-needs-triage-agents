@@ -17,6 +17,17 @@ Both parts are non-military coordination support and flag every recommendation f
 
 **Main finding (real data):** Common basic needs are found well; rarer and vaguer ones are not.
 
+## Easy start (no terminal needed)
+
+1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
+2. On a Mac, double-click **`start.command`** (the first time, right-click → Open, because it was downloaded).
+   On Windows or Linux, run `python -m reliefmesh_agentbench.ui` after `pip install -e .`.
+3. A page opens in your browser. Pick the task, choose your files, press **Run**. The result and every file it
+   writes appear on the page, with download links.
+
+The page runs only on your computer and needs the private link printed in the window; nothing is uploaded anywhere.
+It is built from the command line, so it always offers exactly what the tool can do.
+
 ## Real-data study: do needs classifiers find rare, urgent requests, and do they work on direct messages?
 
 `needs_study/needs_study.py` uses the Figure Eight multilingual disaster response messages (Haiti 2010, Chile 2010,
