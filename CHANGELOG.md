@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reads social-media requests handed over by the tweet desk; rescue words now include roofs, rooftops, boats and stranded.
 - Disability and pregnancy count as vulnerable; vulnerable households first; requests from one household joined across phones; an offline field page.
 
 All notable changes to this project, newest first.

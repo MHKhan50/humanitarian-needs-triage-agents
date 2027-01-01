@@ -170,6 +170,10 @@ Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
   pregnancy (in English, Roman Urdu or Urdu) score higher, and come first among requests of equal urgency.
 - **One household:** messages from different phones that give the same household id or the same address are read
   as one household, with the other numbers listed, so a family is neither served twice nor missed.
+- **Requests from social media:** the tweet desk in
+  [climate-disaster-response-agents](https://github.com/MHKhan50/climate-disaster-response-agents) writes useful posts
+  in this inbox's format (`desk triage posts.csv --relief relief.csv`), so requests seen online join the same queue.
+  Plural forms such as "roofs", "rooftops", "boats" and "stranded" now count as rescue words.
 - **Field page:** `python -m reliefmesh_agentbench.inbox messages.csv --page relief.html` writes an offline phone
   page of the queue, with search and a Done mark kept on that phone only. A person decides every delivery.
 

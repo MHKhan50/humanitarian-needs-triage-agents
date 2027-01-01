@@ -29,3 +29,8 @@ def test_field_page_offline_and_escaped():
     q = inbox.triage([{"id": "1", "phone": "A", "text": "<b>help</b> we are trapped on the roof"}])
     page = inbox.field_page(q)
     assert "localStorage" in page and "try{" in page and "<b>help</b>" not in page
+
+
+def test_plural_rescue_words_from_social_media():
+    c = inbox.classify("Families stranded on roofs in Nowshera, need boats")
+    assert c["route"] == "person now" and "rescue" in c["needs"]
