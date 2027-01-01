@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MCP server (`reliefmesh-mcp`): the agent's commands as tools for other agents and MCP clients.
 - Needs in Arabic, Turkish, Persian, Pashto and Sindhi.
 - Households with no phone: visit list by area.
 - `--simulate`: what-if runs of the relief plan under three rules.

@@ -182,6 +182,18 @@ Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 - **Field page:** `python -m reliefmesh_agentbench.inbox messages.csv --page relief.html` writes an offline phone
   page of the queue, with search and a Done mark kept on that phone only. A person decides every delivery.
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`reliefmesh-mcp` (or `python -m reliefmesh_agentbench.mcp_server`) starts reliefmesh-agentbench as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"reliefmesh": {"command": "reliefmesh-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**
