@@ -18,6 +18,7 @@ import argparse
 import csv
 import re
 from collections import defaultdict
+from pathlib import Path
 from typing import Dict, List
 
 LEXICON = {
@@ -148,7 +149,31 @@ LEXICON = {
             "بزرگ",
         ],
     ),
+    "disability_pregnancy": (
+        False,
+        [
+            "disabled",
+            "disability",
+            "wheelchair",
+            "blind",
+            "deaf",
+            "pregnant",
+            "maazoor",
+            "mazoor",
+            "mazur",
+            "apahij",
+            "andha",
+            "behra",
+            "haamla",
+            "hamla",
+            "umeed se",
+            "pregnancy",
+            "معذور",
+            "حاملہ",
+        ],
+    ),
 }
+VULNERABLE = ("children_elderly", "disability_pregnancy")
 
 
 def _rx(words):
@@ -180,31 +205,47 @@ def classify(text: str) -> Dict:
     if not critical and THANKS.search(text or "") and not ASK.search(text or ""):
         return {"needs": needs, "critical": [], "words": words, "score": 0, "route": "read (thanks, no request)"}
     # basic needs with small children or elderly people are more urgent; never life-critical on their own
-    score = (
-        100
-        if critical
-        else (40 + 10 * len(needs) + (20 if "children_elderly" in needs and len(needs) > 1 else 0) if needs else 0)
-    )
+    vulnerable = [n for n in needs if n in VULNERABLE]
+    basic = [n for n in needs if n not in VULNERABLE]
+    score = 100 if critical else (40 + 10 * len(needs) + (20 if vulnerable and basic else 0) if needs else 0)
     return {
         "needs": needs,
         "critical": critical,
         "words": words,
         "score": min(100, score),
+        "vulnerable": bool(vulnerable),
         "route": "person now" if critical else ("queue" if needs else "read (no need recognised)"),
     }
 
 
+def _place(r: Dict) -> str:
+    """A household key from an explicit household column or the written address, normalised."""
+    raw = (r.get("household") or r.get("address") or r.get("location") or "").lower()
+    return re.sub(r"[^\w\u0600-\u06FF]+", " ", raw).strip()
+
+
 def triage(rows: List[Dict]) -> List[Dict]:
+    """One row per household: messages from the same phone, and from different phones that give the same household
+    id or the same address, are read together so one family is not served twice or missed."""
     by_phone = defaultdict(list)
     for r in rows:
         by_phone[(r.get("phone") or r.get("id", "")).strip()].append(r)
-    out = []
+    groups: Dict[str, List[str]] = defaultdict(list)
     for phone, msgs in by_phone.items():
+        key = next((_place(m) for m in msgs if _place(m)), "") or f"phone:{phone}"
+        groups[key].append(phone)
+    merged = {}
+    for key, phones in groups.items():
+        merged[phones[0]] = ([m for ph in phones for m in by_phone[ph]], phones)
+    out = []
+    for phone, (msgs, phones) in merged.items():
         text = " ".join(m.get("text", "") for m in msgs)
         c = classify(text)
         out.append(
             {
                 "phone": phone,
+                "linked_phones": ", ".join(p for p in phones if p != phone),
+                "vulnerable": "yes" if c.get("vulnerable") else "",
                 "messages": len(msgs),
                 "first_id": msgs[0].get("id", ""),
                 "last_time": msgs[-1].get("time", ""),
@@ -216,13 +257,41 @@ def triage(rows: List[Dict]) -> List[Dict]:
             }
         )
     order = {"person now": 0, "queue": 1, "read (no need recognised)": 2, "read (thanks, no request)": 3}
-    return sorted(out, key=lambda r: (order[r["route"]], -r["score"], -r["messages"]))
+    return sorted(out, key=lambda r: (order[r["route"]], -r["score"], r["vulnerable"] != "yes", -r["messages"]))
+
+
+def field_page(queue: List[Dict], title: str = "Relief queue") -> str:
+    """An offline page for field workers: the queue, a search box, and a Done mark kept on this phone only."""
+    import html
+    import json
+    rows = "".join(
+        f"<div class='c {('now' if r['route'] == 'person now' else 'q')}' data-id='{html.escape(r['phone'])}'>"
+        f"<b>{html.escape(r['route'])}</b> · score {r['score']}" + (" · <b>vulnerable</b>" if r.get("vulnerable") else "")
+        + f"<br>{html.escape(r['needs'] or '-')}<br><span class='t'>{html.escape(r['text'][:240])}</span><br>"
+        f"<span class='s'>{html.escape(r['phone'])}" + (f" (+{html.escape(r['linked_phones'])})" if r.get("linked_phones")
+                                                         else "") + f" · {r['messages']} msg</span>"
+        f"<button onclick=\"done(this)\">Done</button></div>" for r in queue)
+    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title><style>body{{font-family:system-ui,sans-serif;margin:0;font-size:18px}}
+main{{max-width:760px;margin:auto;padding:12px}}input{{width:100%;font-size:18px;padding:10px}}
+.c{{border-left:8px solid #F2B705;background:#f7f8fb;border-radius:10px;padding:10px;margin:10px 0}}
+.c.now{{border-color:#D62828}}.c.done{{opacity:.45;border-color:#5BAE5B}}.t{{color:#333}}.s{{color:#666;font-size:15px}}
+button{{float:right;font-size:17px;padding:8px 14px;border:0;border-radius:8px;background:#1F5AA6;color:#fff}}</style>
+</head><body><main><h1>{html.escape(title)}</h1><input placeholder="Search need, place or number" oninput="f(this.value)">
+<div id="q">{rows}</div><p class="s">Works offline. Done marks stay on this phone only. A person decides every delivery.</p>
+</main><script>const K='relief-done';let d={{}};try{{d=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
+function save(){{try{{localStorage.setItem(K,JSON.stringify(d))}}catch(e){{}}}}
+document.querySelectorAll('.c').forEach(c=>{{if(d[c.dataset.id])c.classList.add('done')}});
+function done(b){{const c=b.parentElement;c.classList.toggle('done');d[c.dataset.id]=c.classList.contains('done');save()}}
+function f(v){{v=v.toLowerCase();document.querySelectorAll('.c').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(v)?'':'none')}}
+const _n={json.dumps(len(queue))};</script></body></html>"""
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="reliefmesh inbox")
     ap.add_argument("messages")
     ap.add_argument("--out", default="queue.csv")
+    ap.add_argument("--page", help="also write an offline page for field workers here")
     a = ap.parse_args(argv)
     with open(a.messages, newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
@@ -231,6 +300,8 @@ def main(argv=None):
         w = csv.DictWriter(fh, fieldnames=list(q[0]) if q else ["phone"])
         w.writeheader()
         w.writerows(q)
+    if a.page:
+        Path(a.page).write_text(field_page(q), encoding="utf-8")
     n = sum(r["route"] == "person now" for r in q)
     print(f"{len(rows)} messages from {len(q)} senders: {n} for a person now -> {a.out}")
     for r in q[:10]:

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Disability and pregnancy count as vulnerable; vulnerable households first; requests from one household joined across phones; an offline field page.
+
 All notable changes to this project, newest first.
 
 ## 2026-12-30

@@ -164,6 +164,15 @@ make docker    # build the image and run the CLI
 
 Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
+## Vulnerable people first, one household, a field page
+
+- **Vulnerable people first:** requests that mention children, elderly people, a disabled family member or a
+  pregnancy (in English, Roman Urdu or Urdu) score higher, and come first among requests of equal urgency.
+- **One household:** messages from different phones that give the same household id or the same address are read
+  as one household, with the other numbers listed, so a family is neither served twice nor missed.
+- **Field page:** `python -m reliefmesh_agentbench.inbox messages.csv --page relief.html` writes an offline phone
+  page of the queue, with search and a Done mark kept on that phone only. A person decides every delivery.
+
 ## Authors
 
 **Muzammal Hussain**

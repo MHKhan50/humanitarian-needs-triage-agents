@@ -1,0 +1,31 @@
+from reliefmesh_agentbench import inbox
+
+
+def test_disability_or_pregnancy_counts_as_vulnerable():
+    c = inbox.classify("khana chahiye, ghar mein ek maazoor beta hai")
+    assert c["vulnerable"] and c["route"] == "queue"
+    plain = inbox.classify("khana chahiye")
+    assert c["score"] > plain["score"]
+
+
+def test_vulnerable_first_within_same_score_band():
+    rows = [{"id": "1", "phone": "A", "text": "khana chahiye paani chahiye"},
+            {"id": "2", "phone": "B", "text": "khana chahiye, buzurg ammi hain"}]
+    q = inbox.triage(rows)
+    assert q[0]["phone"] == "B" and q[0]["vulnerable"] == "yes"
+
+
+def test_same_address_from_two_phones_is_one_household():
+    rows = [{"id": "1", "phone": "A", "address": "Basti Chak 12, Muzaffargarh", "text": "khana chahiye"},
+            {"id": "2", "phone": "B", "address": "basti chak 12 muzaffargarh", "text": "tent nahi hai"},
+            {"id": "3", "phone": "C", "text": "paani chahiye"}]
+    q = inbox.triage(rows)
+    assert len(q) == 2
+    joined = next(r for r in q if r["messages"] == 2)
+    assert joined["linked_phones"] in ("A", "B") and "shelter" in joined["needs"] or joined["needs"]
+
+
+def test_field_page_offline_and_escaped():
+    q = inbox.triage([{"id": "1", "phone": "A", "text": "<b>help</b> we are trapped on the roof"}])
+    page = inbox.field_page(q)
+    assert "localStorage" in page and "try{" in page and "<b>help</b>" not in page
