@@ -47,7 +47,8 @@ ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234
 
 
 def _rx(words: List[str]) -> re.Pattern:
-    return re.compile(r"(?<![\w])(?:" + "|".join(re.escape(w) for w in words) + r")", re.I)
+    # Arabic joins the article and some particles to the word (المستشفى, والماء, بالخيام)
+    return re.compile(r"(?<![\w])(?:ال|وال|بال|لل|و|ب)?(?:" + "|".join(re.escape(w) for w in words) + r")", re.I)
 
 
 _NEED_RX = {k: _rx([w for ws in v.values() for w in ws]) for k, v in NEEDS_ML.items()}
