@@ -174,6 +174,11 @@ Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
   [climate-disaster-response-agents](https://github.com/MHKhan50/climate-disaster-response-agents) writes useful posts
   in this inbox's format (`desk triage posts.csv --relief relief.csv`), so requests seen online join the same queue.
   Plural forms such as "roofs", "rooftops", "boats" and "stranded" now count as rescue words.
+- **SMS, WhatsApp and forms together:** give several exports at once
+  (`python -m reliefmesh_agentbench.inbox sms.csv whatsapp.csv form.csv`). Each message keeps its channel.
+- **Voice messages:** a row with an `audio` file and no text is transcribed on the computer with faster-whisper
+  (Urdu, Punjabi, Pashto, English). If that is not possible, the message goes straight to a person to listen to,
+  because an unheard voice note could be a rescue call.
 - **Field page:** `python -m reliefmesh_agentbench.inbox messages.csv --page relief.html` writes an offline phone
   page of the queue, with search and a Done mark kept on that phone only. A person decides every delivery.
 

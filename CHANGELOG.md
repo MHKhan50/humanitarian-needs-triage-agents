@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Several channels in one inbox; voice messages transcribed locally, or sent to a person to listen to.
 - Reads social-media requests handed over by the tweet desk; rescue words now include roofs, rooftops, boats and stranded.
 - Disability and pregnancy count as vulnerable; vulnerable households first; requests from one household joined across phones; an offline field page.
 

@@ -246,10 +246,15 @@ def triage(rows: List[Dict]) -> List[Dict]:
     for phone, (msgs, phones) in merged.items():
         text = " ".join(m.get("text", "") for m in msgs)
         c = classify(text)
+        if any(m.get("voice") == "not transcribed" for m in msgs) and c["route"].startswith("read"):
+            # a voice message nobody has heard could be a rescue call: a person listens now
+            c = {**c, "route": "person now", "score": 90, "needs": c["needs"] + ["listen to voice message"]}
         out.append(
             {
                 "phone": phone,
                 "linked_phones": ", ".join(p for p in phones if p != phone),
+                "channels": ", ".join(sorted({m.get("channel", "") for m in msgs} - {""})),
+                "listen": "yes" if any(m.get("voice") == "not transcribed" for m in msgs) else "",
                 "vulnerable": "yes" if c.get("vulnerable") else "",
                 "messages": len(msgs),
                 "first_id": msgs[0].get("id", ""),
@@ -292,14 +297,48 @@ function f(v){{v=v.toLowerCase();document.querySelectorAll('.c').forEach(c=>c.st
 const _n={json.dumps(len(queue))};</script></body></html>"""
 
 
+AUDIO = (".ogg", ".opus", ".mp3", ".m4a", ".wav", ".aac")
+
+
+def transcribe(path: str, model: str = "small") -> str:
+    """A voice message to text with faster-whisper (MIT), on this computer. Urdu, Punjabi, Pashto and English."""
+    from faster_whisper import WhisperModel
+    segs, _ = WhisperModel(model, compute_type="int8").transcribe(path, vad_filter=True)
+    return " ".join(s.text.strip() for s in segs).strip()
+
+
+def load(paths: List[str], hear=None) -> List[Dict]:
+    """Messages from several exports (SMS, WhatsApp, a web form...) in one list. The channel is the file's
+    `channel` column or its name. A row with an audio file and no text is a voice message: it is transcribed when
+    faster-whisper is installed, and otherwise marked for a person to listen to."""
+    rows = []
+    for path in paths:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                r = dict(r)
+                r.setdefault("channel", Path(path).stem)
+                r["channel"] = r.get("channel") or Path(path).stem
+                audio = (r.get("audio") or r.get("voice") or "").strip()
+                if audio and not (r.get("text") or "").strip():
+                    if not Path(audio).is_absolute():
+                        audio = str(Path(path).parent / audio)
+                    try:
+                        r["text"] = (hear or transcribe)(audio)
+                        r["voice"] = "transcribed"
+                    except (ImportError, OSError, RuntimeError, ValueError):
+                        r["text"] = "[voice message: listen to it]"
+                        r["voice"] = "not transcribed"
+                rows.append(r)
+    return rows
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="reliefmesh inbox")
-    ap.add_argument("messages")
+    ap.add_argument("messages", nargs="+", help="one or more CSV exports (SMS, WhatsApp, form); text or audio column")
     ap.add_argument("--out", default="queue.csv")
     ap.add_argument("--page", help="also write an offline page for field workers here")
     a = ap.parse_args(argv)
-    with open(a.messages, newline="", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
+    rows = load(a.messages)
     q = triage(rows)
     with open(a.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(q[0]) if q else ["phone"])
