@@ -35,6 +35,10 @@ def main(argv=None) -> int:
     ap.add_argument("--deliveries", type=Path)
     ap.add_argument("--retain-days", type=int)
     ap.add_argument("--lang", default="en", choices=["en", "ur"])
+    ap.add_argument("--simulate", type=int, metavar="DAYS", help="what-if: play the queue out over DAYS days under "
+                    "three rules (first come, most urgent, fair by area)")
+    ap.add_argument("--daily", default="", help="with --simulate: supplies arriving each day, e.g. food_packs=40,water_units=60")
+    ap.add_argument("--per-team", type=int, default=15, help="with --simulate: households one team reaches a day")
     ap.add_argument("--out", type=Path, default=Path("out"))
     a = ap.parse_args(argv)
     rows = _read(a.messages)
@@ -53,6 +57,17 @@ def main(argv=None) -> int:
     _write(a.out / "allocation_proposal.csv", alloc)
     if a.teams:
         _write(a.out / "team_plan.csv", ops.team_plan(q, [t.strip() for t in a.teams.split(",")]))
+    if a.simulate:
+        from . import simulate as SIM
+
+        daily = {k.strip(): int(v) for k, v in (x.split("=") for x in a.daily.split(",") if "=" in x)}
+        res = SIM.compare(q, stock, daily, max(1, len([x for x in a.teams.split(",") if x.strip()])), a.per_team,
+                          a.simulate)
+        (a.out / "what_if.md").write_text(SIM.markdown(res), encoding="utf-8")
+        (a.out / "what_if.svg").write_text(SIM.chart(res), encoding="utf-8")
+        for r in res:
+            print(f"what-if {r['rule']}: {r['served']} served, life-critical reached by day {r['last_critical_day']}, "
+                  f"area gap {r['area_gap']} days")
     dels = ops.deliveries(_read(a.deliveries)) if a.deliveries else {}
     (a.out / "donor_report.md").write_text(ops.donor_report(q, dels, a.lang), encoding="utf-8")
     (a.out / "needs.svg").write_text(ops.needs_chart(q), encoding="utf-8")

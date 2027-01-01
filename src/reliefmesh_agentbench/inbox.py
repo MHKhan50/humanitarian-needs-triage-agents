@@ -200,12 +200,18 @@ ASK = re.compile(
 
 
 def classify(text: str) -> Dict:
+    from . import lexicon
+
     needs, words = [], {}
     for need, (crit, rx) in RX.items():
         hits = sorted({m.group(1).lower() for m in rx.finditer(text or "")})
         if hits:
             needs.append(need)
             words[need] = hits
+    for need in lexicon.needs(text or ""):          # Arabic, Turkish, Persian, Pashto, Sindhi and more Urdu words
+        if need in RX and need not in needs:
+            needs.append(need)
+            words[need] = ["(" + lexicon.script(text) + " keyword)"]
     critical = [n for n in needs if RX[n][0]]
     if not critical and THANKS.search(text or "") and not ASK.search(text or ""):
         return {"needs": needs, "critical": [], "words": words, "score": 0, "route": "read (thanks, no request)"}
@@ -244,6 +250,7 @@ def triage(rows: List[Dict]) -> List[Dict]:
         merged[phones[0]] = ([m for ph in phones for m in by_phone[ph]], phones)
     out = []
     for phone, (msgs, phones) in merged.items():
+        no_phone = not any((m.get("phone") or "").strip() for m in msgs)
         text = " ".join(m.get("text", "") for m in msgs)
         c = classify(text)
         if any(m.get("voice") == "not transcribed" for m in msgs) and c["route"].startswith("read"):
@@ -255,6 +262,9 @@ def triage(rows: List[Dict]) -> List[Dict]:
                 "linked_phones": ", ".join(p for p in phones if p != phone),
                 "channels": ", ".join(sorted({m.get("channel", "") for m in msgs} - {""})),
                 "listen": "yes" if any(m.get("voice") == "not transcribed" for m in msgs) else "",
+                "reach": "visit in person (no phone)" if no_phone else "",
+                "area": next((m.get("area") or m.get("location") or "" for m in msgs if m.get("area") or m.get("location")),
+                             ""),
                 "vulnerable": "yes" if c.get("vulnerable") else "",
                 "messages": len(msgs),
                 "first_id": msgs[0].get("id", ""),
@@ -270,13 +280,30 @@ def triage(rows: List[Dict]) -> List[Dict]:
     return sorted(out, key=lambda r: (order[r["route"]], -r["score"], r["vulnerable"] != "yes", -r["messages"]))
 
 
+def visit_list(queue: List[Dict]) -> str:
+    """Households with no phone (reported by a neighbour, a community focal person or a field visit), grouped by
+    area, so teams can reach them in person: an SMS reply would never arrive."""
+    rows = [r for r in queue if r.get("reach")]
+    by: Dict[str, List[Dict]] = defaultdict(list)
+    for r in rows:
+        by[r.get("area") or "area not given"].append(r)
+    lines = ["# Households to visit in person (no phone)", ""]
+    for area, rs in sorted(by.items()):
+        lines += [f"## {area} ({len(rs)})", ""] + [f"- {r['route']}, needs {r['needs'] or '-'}: {r['text'][:160]}"
+                                                  for r in rs] + [""]
+    if not rows:
+        lines.append("None: every household in the queue has a phone.")
+    return "\n".join(lines) + "\n"
+
+
 def field_page(queue: List[Dict], title: str = "Relief queue") -> str:
     """An offline page for field workers: the queue, a search box, and a Done mark kept on this phone only."""
     import html
     import json
     rows = "".join(
         f"<div class='c {('now' if r['route'] == 'person now' else 'q')}' data-id='{html.escape(r['phone'])}'>"
-        f"<b>{html.escape(r['route'])}</b> · score {r['score']}" + (" · <b>vulnerable</b>" if r.get("vulnerable") else "")
+        f"<b>{html.escape(r['route'])}</b> · score {r['score']}" + (" · <b>vulnerable</b>" if r.get("vulnerable") else "") + (
+            f" · <b>{html.escape(r['reach'])}</b>" if r.get("reach") else "")
         + f"<br>{html.escape(r['needs'] or '-')}<br><span class='t'>{html.escape(r['text'][:240])}</span><br>"
         f"<span class='s'>{html.escape(r['phone'])}" + (f" (+{html.escape(r['linked_phones'])})" if r.get("linked_phones")
                                                          else "") + f" · {r['messages']} msg</span>"
@@ -337,6 +364,7 @@ def main(argv=None):
     ap.add_argument("messages", nargs="+", help="one or more CSV exports (SMS, WhatsApp, form); text or audio column")
     ap.add_argument("--out", default="queue.csv")
     ap.add_argument("--page", help="also write an offline page for field workers here")
+    ap.add_argument("--visits", help="also write the households with no phone, by area, to visit in person")
     a = ap.parse_args(argv)
     rows = load(a.messages)
     q = triage(rows)
@@ -346,6 +374,8 @@ def main(argv=None):
         w.writerows(q)
     if a.page:
         Path(a.page).write_text(field_page(q), encoding="utf-8")
+    if a.visits:
+        Path(a.visits).write_text(visit_list(q), encoding="utf-8")
     n = sum(r["route"] == "person now" for r in q)
     print(f"{len(rows)} messages from {len(q)} senders: {n} for a person now -> {a.out}")
     for r in q[:10]:

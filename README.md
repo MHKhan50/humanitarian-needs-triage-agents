@@ -187,3 +187,21 @@ Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Messages in more languages
+
+Besides English, Roman Urdu and Urdu, the inbox recognises needs in Arabic, Turkish, Persian, Pashto and Sindhi from
+short keyword lists (`src/reliefmesh_agentbench/lexicon.py`, open to correction by native speakers).
+
+## Households with no phone
+
+Needs reported for a household without a phone (by a neighbour, a community focal person or a field visit; leave
+the phone empty and give a household or address) are marked "visit in person". `--visits visits.md` lists them by
+area for the teams, since an SMS reply would never reach them.
+
+## What if: the relief plan played out
+
+`python -m reliefmesh_agentbench.ops_cli messages.csv --stock stock.csv --teams "A,B" --simulate 14
+--daily food_packs=40,water_units=60` plays the real queue out day by day under three rules (first come, most
+urgent, fair by area): households served, when the last life-critical household is reached, waits, and the gap
+between areas, with a chart. A planning aid; people approve every delivery.
