@@ -1,0 +1,9 @@
+# Changelog
+
+All notable changes to this project, newest first.
+
+## 2026-12-30
+
+- Relief operations: Sphere quantities, missing-detail questions, stock allocation proposals, team plans, delivery tracking, reply drafts, progress, delays by language and area, masking, retention, donor report in English and Urdu, needs chart, HXL export
+- Easy start: a local web page for every command, and a double-click start file
+- Licence: name the copyright holder
